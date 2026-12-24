@@ -1,106 +1,60 @@
 # Inventory Management System
 
-A desktop-based Inventory Management System developed using C#, Windows Forms, Object-Oriented Programming (OOP), and Microsoft SQL Server.
+## Project Overview
+This is a desktop-based Inventory Management System developed using C#, Windows Forms, Object-Oriented Programming (OOP), and Microsoft SQL Server.
 
-## Getting Started
+The application allows users to manage inventory products through CRUD operations and provides user authentication with password hashing and salting.
 
-### Requirements
-- Visual Studio 2022
-- .NET Framework 4.8
+## Features
+- User Sign Up and Sign In
+- Password Hashing and Salting
+- Show and Hide Password
+- Add, View, Update and Delete Products
+- Product Search and Filtering
+- General and Perishable Product Management
+- Expiry Date Tracking
+- Automatic Stock Value Calculation
+- DataGridView Integration
+- SQL Server Database Connectivity
+- Logout Confirmation
+
+## Technologies Used
+- C#
+- Windows Forms (.NET Framework)
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
+- ADO.NET
+- Visual Studio
 
-### Database Setup
+## OOP Concepts Used
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
 
-1. Open SQL Server Management Studio.
-2. Connect to your SQL Server instance.
-3. Execute the `InventoryDB.sql.txt` script included in this repository.
-4. Update the connection string in `Inventory.cs` according to your SQL Server instance.
+## Database
+Database Name: InventoryAssignmentDB
 
-**Database:** `InventoryDB`  
-**Table:** `Products`
+Tables:
+- Users
+- Products
 
-| Column | Data Type |
-|---|---|
-| Id | VARCHAR(20) |
-| Name | VARCHAR(100) |
-| Price | DECIMAL(10,2) |
-| Quantity | INT |
-| Type | VARCHAR(20) |
-| ExpiryDate | DATE (NULL allowed) |
+The database setup script is included in the repository as `database_setup.sql`.
 
-## Run the Application
-
-1. Open `InventoryManagement.slnx` in Visual Studio.
-2. Ensure the database is configured.
-3. Build the solution.
-4. Press **F5** to run the application.
-
-## Architecture
-
-The application uses an abstract `Product` base class with two derived classes.
-
-```text
-                 Product (Abstract)
-                  /            \
-                 /              \
-        GeneralProduct     PerishableProduct
-
-                 Inventory
-                     |
-              SQL Server Database
-```
-
-## Features and Functionalities
-
-- **Add:** Add new products to the inventory.
-- **View:** Display product records using DataGridView.
-- **Update:** Modify existing product information.
-- **Delete:** Remove products after confirmation.
-- **Search:** Find products using the search field.
-- **Clear:** Reset input fields without deleting stored records.
-- **Stock Value:** Calculate the total inventory value.
-- **Perishable Products:** Track expiry dates and apply pricing rules.
+## How to Run
+1. Download or clone this repository.
+2. Open SQL Server Management Studio.
+3. Execute the database_setup.sql script.
+4. Open the solution file (.slnx) in Visual Studio.
+5. Check the SQL Server connection string and modify it if necessary.
+6. Build and run the application.
+7. Create an account and sign in.
 
 ## Screenshots
+Application screenshots are available in the Screenshots folder.
 
-### Main Application Interface
+## Project Report
+The project report is included in the repository.
 
-The main interface allows users to enter product details, manage inventory records, search for products, and view total stock value.
-
-![Main Application Interface](Screenshots/main-interface.png)
-
-## OOP Concepts
-
-- **Encapsulation:** Managing product data through properties and validation.
-- **Inheritance:** GeneralProduct and PerishableProduct inherit from Product.
-- **Abstraction:** Product is an abstract base class.
-- **Polymorphism:** Derived classes override members such as `Type`, `FinalPrice`, and `Note`.
-
-## Project Structure
-
-| File | Description |
-|---|---|
-| Program.cs | Application entry point |
-| Form1.cs | Main form logic |
-| Product.cs | Abstract product class |
-| GeneralProduct.cs | General product class |
-| PerishableProduct.cs | Perishable product class |
-| Inventory.cs | Inventory and database operations |
-| InventoryDB.sql.txt | Database setup script |
-
-## Notes
-
-- Product IDs must be unique.
-- General products do not use expiry-date tracking.
-- Perishable products receive a 20% discount when expiring within three days and have zero final price after expiry.
-- The database connection string must match the local SQL Server instance.
-
-## Author
-
-**MD. Akhtarojaman Sabbir **  
-Department of Computer Science and Engineering  
-American International University-Bangladesh (AIUB)
-
-**Course:** Object Oriented Programming 2 (OOP2)  
-**Assignment:** Individual Assignment
+## Conclusion
+This project demonstrates the practical implementation of C# Windows Forms, database connectivity, CRUD operations, user authentication, and object-oriented programming concepts.
