@@ -10,7 +10,7 @@ namespace InventoryManagement
     public class Inventory
     {
         private readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=InventoryDB;Integrated Security=True;TrustServerCertificate=True";
+            @"Data Source=.\SQLEXPRESS;Initial Catalog=InventoryAssignmentDB;Integrated Security=True";
 
         public BindingList<Product> Items { get; } =
             new BindingList<Product>();
